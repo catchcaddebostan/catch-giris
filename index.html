@@ -79,8 +79,7 @@ html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:-appl
 </div>
 
 <script>
-var ADRES='https://script.google.com/macros/s/AKfycbz5Zb9mmLd3gWqzuvHfqweeuD_3ELcu9YVBv7LwJuJtpbDwVmJgvHySiyScXNXydNMZhQ/exec';
-var KIMLIK='AKfycbz5Zb9mmLd3gWqzuvHfqweeuD_3ELcu9YVBv7LwJuJtpbDwVmJgvHySiyScXNXydNMZhQ';
+var ADRES='https://script.google.com/macros/s/AKfycbz82DNLlVNtX4atmolzBkQprCecn3aTWawp5q1LiEAsu-_02NWPqh_C2zgMBWYa6F_c/exec';
 var JSQR='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
 var $=function(i){return document.getElementById(i)};
 function al(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -145,15 +144,17 @@ function tara(){
     }catch(e){}
     if(!akis)return;
     if(metin){
-      if(metin.indexOf(KIMLIK)>=0){durdur();if(navigator.vibrate)navigator.vibrate(60);kaydet();return}
-      $('taramaMesaj').textContent='Bu, Catch giriş QR kodu değil.';
+      var qk=qrKod(metin);
+      if(qk){durdur();if(navigator.vibrate)navigator.vibrate(60);kaydet(qk);return}
+      $('taramaMesaj').textContent=/script\.google\.com\/macros/.test(metin)?'Bu eski QR kodu. Kapıdaki yeni kodu okut.':'Bu, Catch giriş QR kodu değil.';
     }
     dongu=requestAnimationFrame(adim);
   });
 }
-function kaydet(){
+function qrKod(m){try{var u=new URL(m);return u.origin+u.pathname===ADRES?(u.searchParams.get('k')||''):''}catch(e){return ''}}
+function kaydet(qk){
   var t=al('catchToken');
-  $('cerceveKayit').src=ADRES+(t?('?t='+encodeURIComponent(t)):'');
+  $('cerceveKayit').src=ADRES+'?k='+encodeURIComponent(qk)+(t?('&t='+encodeURIComponent(t)):'');
   goster('kayit');
 }
 function anaya(){
