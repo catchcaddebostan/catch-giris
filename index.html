@@ -163,7 +163,7 @@ function anaya(){
   merhaba();goster('ana');
 }
 $('btnOkut').onclick=okutBasla;
-$('btnVardiya').onclick=function(){var t=al('catchToken');if(!t){$('ipucu').textContent='Vardiyanı görmek için önce kapıdaki QR kodu bir kez okut.';return}$('cerceveKayit').src=ADRES+'?g=vardiya&t='+encodeURIComponent(t);goster('kayit')};
+$('btnVardiya').onclick=function(){var t=al('catchToken');$('cerceveKayit').src=ADRES+'?g=vardiya'+(t?'&t='+encodeURIComponent(t):'');goster('kayit')};
 $('btnIptal').onclick=function(){durdur();anaya()};
 $('btnKapat').onclick=anaya;
 document.addEventListener('visibilitychange',function(){if(document.hidden&&akis){durdur();anaya()}});
